@@ -48,9 +48,10 @@
                 op-id $ gen-id
                 op-time $ decode-map-as (js/Date.now) 'Number
               reset! *store $ updater @*store op op-id op-time
+              render-app!
             , &unit
           :examples $ []
-          :schema $ quote $ Fn schema/Op (-> Unit) (:features :js-ffi :state)
+          :schema $ quote $ Fn schema/Op (-> Unit) (:features :io :js-ffi :state)
         'dispatch-phlox! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn dispatch-phlox! (phlox-op)
             match phlox-op
@@ -88,7 +89,6 @@
                   Fn $ -> Unit
                   -> Unit
               font-ready! "|Josefin Sans" $ fn () $ render-app!
-            add-watch! *store :change $ fn (store prev) (render-app!)
             render-control!
             start-control-loop! 8 on-control-event
             println "|App Started"
@@ -220,10 +220,7 @@
         'reload! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn reload! ()
             if (js-nullish? build-errors)
-              do (clear-phlox-caches!) (remove-watch! *store :change)
-                add-watch! *store :change $ fn (store prev) (render-app!)
-                render-app!
-                replace-control-loop! 8 on-control-event
+              do (clear-phlox-caches!) (render-app!) (replace-control-loop! 8 on-control-event)
                 let
                     hud-ok! $ js-cast hud! $ Fn String String (-> Unit)
                   hud-ok! |ok~ |Ok
