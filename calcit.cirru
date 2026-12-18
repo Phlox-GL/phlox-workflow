@@ -100,7 +100,7 @@
                 init $ assert-type ([]) (List schema/CursorKey)
               foldl cursor (Some init)
                 fn (acc-opt k)
-                  hint-fn $ Fn
+                  fn-type $ Fn
                     Option $ List schema/CursorKey
                     , phlox-schema/PhloxChildKey $ ->
                       Option $ List schema/CursorKey
@@ -160,7 +160,7 @@
                     init $ assert-type ([]) (List schema/StateValue)
                     out-opt $ foldl xs (Some init)
                       fn (acc-opt item)
-                        hint-fn $ Fn
+                        fn-type $ Fn
                           Option $ List schema/StateValue
                           , phlox-schema/PhloxPropValue $ ->
                             Option $ List schema/StateValue
@@ -180,7 +180,7 @@
                     init $ assert-type ({}) (Map schema/CursorKey schema/StateValue)
                     out-opt $ foldl (&map:to-list m) (Some init)
                       fn (acc-opt pair)
-                        hint-fn $ Fn
+                        fn-type $ Fn
                           Option $ Map schema/CursorKey schema/StateValue
                           Tuple phlox-schema/PhloxChildKey phlox-schema/PhloxPropValue
                           -> $ Option $ Map schema/CursorKey schema/StateValue
