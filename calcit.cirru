@@ -3,40 +3,35 @@
   :about "|Machine-generated snapshot. Do not edit directly — changes will be overwritten. Use `calcit query` to inspect and `calcit edit`/`calcit tree` to modify. Run `calcit docs agents --contract` before mutations; use `--full` for first orientation or changed contract digest. Manual edits must follow format and schema conventions, then run `calcit edit format`."
   :package |app
   :entries $ {} $ :default
-    {} (:description |) (:init-fn 'app.main/main!) (:mode :js) (:reload-fn 'app.main/reload!) (:target :browser)
-      :feature-policy $ {}
+    {} (:init-fn 'app.main/main!) (:mode :js) (:reload-fn 'app.main/reload!) (:target :browser)
       :modules $ [] |phlox/ |touch-control/
-      :type-slots $ {}
   :files $ {}
     'app.comp.container $ %{} 'FileEntry
       :defs $ {} $ 'comp-container
-        %{} 'CodeEntry (:doc |)
+        %{} 'CodeEntry
           :code $ quote $ defn comp-container (store)
             container ({})
               text $ {} (:text |DEMO)
                 :position $ [] 100 100
                 :style $ {} $ :fill (hslx 0 0 80)
-          :examples $ []
           :schema $ quote $ Fn app.schema/Store (-> phlox.schema/PhloxElement)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns app.comp.container
-          :require $ phlox.core :refer $ hslx text container
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns app.comp.container $ :require
+          phlox.core :refer $ hslx text container
     'app.config $ %{} 'FileEntry
       :defs $ {} $ 'site
-        %{} 'CodeEntry (:doc |)
+        %{} 'CodeEntry
           :code $ quote $ def site
             {} (:dev-ui |http://localhost:8100/main.css) (:release-ui |http://cdn.tiye.me/favored-fonts/main.css) (:cdn-url |http://cdn.tiye.me/phlox/) (:title |Phlox) (:icon |http://cdn.tiye.me/logo/quamolit.png) (:storage-key |phlox)
-          :examples $ []
           :schema $ quote $ Map Tag String
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns app.config
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns app.config
     'app.main $ %{} 'FileEntry
       :defs $ {}
-        '*store $ %{} 'CodeEntry (:doc |)
+        '*store $ %{} 'CodeEntry
           :code $ quote $ defref *store schema/store
-          :examples $ []
           :schema $ quote $ Ref schema/Store
-        'dispatch! $ %{} 'CodeEntry (:doc |)
+        'dispatch! $ %{} 'CodeEntry
           :code $ quote $ defn dispatch! (op)
             when
               and dev? $ match op
@@ -50,9 +45,8 @@
               reset! *store $ updater @*store op op-id op-time
               render-app!
             , &unit
-          :examples $ []
           :schema $ quote $ Fn schema/Op (-> Unit) (:features :io :js-ffi :state)
-        'dispatch-phlox! $ %{} 'CodeEntry (:doc |)
+        'dispatch-phlox! $ %{} 'CodeEntry
           :code $ quote $ defn dispatch-phlox! (phlox-op)
             match phlox-op
               (:states cursor data-opt)
@@ -79,9 +73,8 @@
                         _ $ eprintln "|ignored :tab op with non-tag payload" raw-tab
                     (:none) (eprintln "|ignored :tab op without payload" op-tag)
                   _ $ eprintln "|unknown phlox op" op-tag
-          :examples $ []
           :schema $ quote $ Fn phlox-schema/PhloxOp (-> Unit) (:features :io :js-ffi :state)
-        'main! $ %{} 'CodeEntry (:doc |)
+        'main! $ %{} 'CodeEntry
           :code $ quote $ defn main! () (; js/console.log PIXI)
             if dev? $ calcit.js/load-console-formatter!
             let
@@ -92,9 +85,8 @@
             render-control!
             start-control-loop! 8 on-control-event
             println "|App Started"
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :js-ffi :state)
-        'phlox-cursor->cursor $ %{} 'CodeEntry (:doc |)
+        'phlox-cursor->cursor $ %{} 'CodeEntry
           :code $ quote $ defn phlox-cursor->cursor (cursor)
             let
                 init $ assert-type ([]) (List schema/CursorKey)
@@ -111,7 +103,6 @@
                         (:some ck)
                           Some $ append acc ck
                         (:none) None
-          :examples $ []
           :schema $ quote $ Fn (List phlox-schema/PhloxChildKey)
             -> $ Option $ List schema/CursorKey
           :tests $ [] $ %{} 'TestEntry (:name |cursor-conversion)
@@ -119,7 +110,7 @@
               assert= true $ .some? $ phlox-cursor->cursor
                 assert-type ([] :panel |row 0) (List phlox-schema/PhloxChildKey)
               assert= None $ phlox-cursor->cursor $ assert-type ([] :panel true) (List phlox-schema/PhloxChildKey)
-        'phlox-key->cursor-key $ %{} 'CodeEntry (:doc |)
+        'phlox-key->cursor-key $ %{} 'CodeEntry
           :code $ quote $ defn phlox-key->cursor-key (k)
             match k
               (Tag t)
@@ -129,7 +120,6 @@
               (Number n)
                 Some $ assert-type n schema/CursorKey
               (Bool _) None
-          :examples $ []
           :schema $ quote $ Fn phlox-schema/PhloxChildKey
             -> $ Option schema/CursorKey
           :tests $ [] $ %{} 'TestEntry (:name |key-conversion)
@@ -144,7 +134,7 @@
                 Some $ assert-type 2 schema/CursorKey
                 phlox-key->cursor-key $ assert-type 2 phlox-schema/PhloxChildKey
               assert= None $ phlox-key->cursor-key $ assert-type true phlox-schema/PhloxChildKey
-        'phlox-prop->state-value $ %{} 'CodeEntry (:doc |)
+        'phlox-prop->state-value $ %{} 'CodeEntry
           :code $ quote $ defn phlox-prop->state-value (v)
             match v
               (Bool b)
@@ -204,7 +194,6 @@
                   (:none) None
               (phlox-schema/PhloxHostObject _) None
               _ None
-          :examples $ []
           :schema $ quote $ Fn phlox-schema/PhloxPropValue
             -> $ Option schema/StateValue
           :tests $ [] $ %{} 'TestEntry (:name |prop-conversion)
@@ -217,7 +206,7 @@
               assert= None $ phlox-prop->state-value $ assert-type
                 assert-type None $ Option phlox-schema/PhloxPropValue
                 , phlox-schema/PhloxPropValue
-        'reload! $ %{} 'CodeEntry (:doc |)
+        'reload! $ %{} 'CodeEntry
           :code $ quote $ defn reload! ()
             if (js-nullish? build-errors)
               do (clear-phlox-caches!) (render-app!) (replace-control-loop! 8 on-control-event)
@@ -228,59 +217,51 @@
                   hud-err! $ js-cast hud! $ Fn String (JsNullish JsObject) (-> Unit)
                 hud-err! |error build-errors
             , &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :js-ffi :state)
-        'render-app! $ %{} 'CodeEntry (:doc |)
+        'render-app! $ %{} 'CodeEntry
           :code $ quote $ defn render-app! ()
             render! (comp-container @*store) dispatch-phlox! $ {}
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :js-ffi :state)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns app.main
-          :require
-            phlox.core :refer $ render! clear-phlox-caches! on-control-event
-            app.comp.container :refer $ comp-container
-            app.schema :as schema
-            phlox.config :refer $ dev?
-            |nanoid :refer $ nanoid
-            app.updater :refer $ updater
-            |./font-ready.mjs :refer $ onFontReady
-            |./calcit.build-errors :default build-errors
-            |bottom-tip :default hud!
-            touch-control.core :refer $ render-control! start-control-loop! replace-control-loop!
-            phlox.schema :as phlox-schema
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns app.main $ :require
+          phlox.core :refer $ render! clear-phlox-caches! on-control-event
+          app.comp.container :refer $ comp-container
+          app.schema :as schema
+          phlox.config :refer $ dev?
+          |nanoid :refer $ nanoid
+          app.updater :refer $ updater
+          |./font-ready.mjs :refer $ onFontReady
+          |./calcit.build-errors :default build-errors
+          |bottom-tip :default hud!
+          touch-control.core :refer $ render-control! start-control-loop! replace-control-loop!
+          phlox.schema :as phlox-schema
     'app.schema $ %{} 'FileEntry
       :defs $ {}
-        'CursorKey $ %{} 'CodeEntry (:doc |)
+        'CursorKey $ %{} 'CodeEntry
           :code $ quote $ defunion CursorKey Tag String Number
-          :examples $ []
           :schema $ quote UnionDef
-        'Op $ %{} 'CodeEntry (:doc |)
+        'Op $ %{} 'CodeEntry
           :code $ quote $ defenum Op (:add-x) (:tab Tag) (:toggle-keyboard) (:counted)
             :states (List app.schema/CursorKey) StateValue
             :hydrate-storage app.schema/Store
-          :examples $ []
           :schema $ quote EnumDef
-        'StateValue $ %{} 'CodeEntry (:doc |)
+        'StateValue $ %{} 'CodeEntry
           :code $ quote $ defunion StateValue Bool Number String Tag (List StateValue) (Map CursorKey StateValue)
-          :examples $ []
           :schema $ quote UnionDef
-        'Store $ %{} 'CodeEntry (:doc |)
+        'Store $ %{} 'CodeEntry
           :code $ quote $ defstruct Store (:tab Tag) (:x Number) (:keyboard-on? Bool) (:counted Number)
             :states $ Map app.schema/CursorKey app.schema/StateValue
             :cursor $ List app.schema/CursorKey
-          :examples $ []
           :schema $ quote StructDef
-        'store $ %{} 'CodeEntry (:doc |)
+        'store $ %{} 'CodeEntry
           :code $ quote $ def store
             Store :tab :drafts :x 0 :keyboard-on? false :counted 0 :states ({}) :cursor $ []
-          :examples $ []
           :schema $ quote Store
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns app.schema
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns app.schema
     'app.updater $ %{} 'FileEntry
       :defs $ {}
-        'assoc-state-path $ %{} 'CodeEntry (:doc |)
+        'assoc-state-path $ %{} 'CodeEntry
           :code $ quote $ defn assoc-state-path (tree path data)
             if (empty? path) tree $ let
                 k $ .unwrap $ first path
@@ -295,7 +276,6 @@
                       (:none)
                         assert-type ({}) (Map app.schema/CursorKey app.schema/StateValue)
                   assoc tree k $ assert-type (assoc-state-path branch rest-path data) app.schema/StateValue
-          :examples $ []
           :schema $ quote $ Fn (Map app.schema/CursorKey app.schema/StateValue) (List app.schema/CursorKey) app.schema/StateValue
             -> $ Map app.schema/CursorKey app.schema/StateValue
           :tests $ [] $ %{} 'TestEntry (:name |nested-state-write)
@@ -311,7 +291,7 @@
                   , |id-1 100
               assert= true $ not $ empty? updated
               assert= true $ not $ empty? (:states next-store)
-        'updater $ %{} 'CodeEntry (:doc |)
+        'updater $ %{} 'CodeEntry
           :code $ quote $ defn updater (store op _op-id _op-time)
             match op
               (:add-x)
@@ -328,7 +308,6 @@
                   conj cursor $ assert-type :data app.schema/CursorKey
                   , data
               (:hydrate-storage stored) stored
-          :examples $ []
           :schema $ quote $ Fn app.schema/Store app.schema/Op String Number (-> app.schema/Store)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns app.updater
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns app.updater
